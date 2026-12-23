@@ -1,0 +1,30 @@
+{
+  "name": "claude-sandbox",
+  "version": "0.1.0",
+  "description": "Run every Claude Code session of your editor in sandbox-runtime, on macOS and Linux.",
+  "license": "MIT",
+  "private": true,
+  "bin": {
+    "claude-sandbox": "bin/claude-sandbox"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "settings",
+    "src"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "os": [
+    "darwin",
+    "linux"
+  ],
+  "dependencies": {
+    "@anthropic-ai/sandbox-runtime": "0.0.84"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "probe": "tests/probe.sh"
+  }
+}

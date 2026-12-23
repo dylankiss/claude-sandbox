@@ -1,0 +1,28 @@
+#!/bin/bash
+# Started by srt in place of /usr/bin/sandbox-exec (src/launch.mjs makes it so): adds claude-sandbox's own rules to
+# the profile srt generated, then runs the real sandbox-exec. A later rule wins in a profile.
+set -euo pipefail
+
+if [[ "${1:-}" != -p || $# -lt 2 ]]; then
+    echo "claude-sandbox: sandbox-exec was called in a way it doesn't know, so nothing runs." >&2
+    exit 70
+fi
+profile="$2"
+shift 2
+
+# The rules for git's files:
+# - no `.git` is created, renamed or removed, whatever it is (a `.git` folder can't be renamed into place either);
+# - a `.git` that is a file or a link can't be changed;
+# - the files that link worktrees to their repository can't be changed.
+# Each rule names its operations: a rule for a single operation beats one for `file-write*` in a profile, and srt
+# allows some single operations in the workspace.
+ops='file-write-create file-write-data file-write-unlink file-write-mode file-write-owner file-write-flags file-write-xattr'
+rules="
+(deny file-write-create file-write-unlink (regex #\"/\\.git\$\") (with message \"claude-sandbox: .git\"))
+(deny ${ops} (require-all (regex #\"/\\.git\$\") (require-any (vnode-type REGULAR-FILE) (vnode-type SYMLINK))) (with message \"claude-sandbox: .git file\"))
+(deny ${ops} (regex #\"/(commondir|gitdir|config\\.worktree)\$\") (with message \"claude-sandbox: worktree link\"))
+"
+
+# For debugging: the whole profile, where CLAUDE_SANDBOX_PROFILE_DUMP says.
+if [[ -n "${CLAUDE_SANDBOX_PROFILE_DUMP:-}" ]]; then printf '%s' "${profile}${rules}" > "${CLAUDE_SANDBOX_PROFILE_DUMP}"; fi
+exec /usr/bin/sandbox-exec -p "${profile}${rules}" "$@"

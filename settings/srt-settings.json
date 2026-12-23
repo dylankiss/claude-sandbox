@@ -1,0 +1,43 @@
+{
+  "network": {
+    "allowedDomains": [
+      "api.anthropic.com",
+      "statsig.anthropic.com",
+      "claude.ai",
+      "*.claude.ai"
+    ],
+    "deniedDomains": [],
+    "allowUnixSockets": [],
+    "allowLocalBinding": false
+  },
+  "filesystem": {
+    "denyRead": [
+      "~"
+    ],
+    "allowRead": [
+      ".",
+      "~/.claude",
+      "~/.claude.json",
+      "~/.gitconfig",
+      "~/.config/git",
+      "~/.local/bin",
+      "~/.local/share/claude"
+    ],
+    "allowWrite": [
+      ".",
+      "~/.claude",
+      "~/.claude.json"
+    ],
+    "denyWrite": [
+      "~/.claude/settings.json",
+      "~/.claude/settings.local.json",
+      "~/.claude/CLAUDE.md",
+      "~/.claude/hooks",
+      "~/.claude/skills",
+      "~/.claude/agents",
+      "~/.claude/commands",
+      "~/.claude/plugins",
+      "~/.claude/output-styles"
+    ]
+  }
+}

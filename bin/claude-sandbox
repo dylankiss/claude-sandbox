@@ -1,0 +1,5 @@
+#!/usr/bin/env node
+// The process wrapper of the Claude Code extension (claudeCode.claudeProcessWrapper), and the command line.
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+import(pathToFileURL(path.join(__dirname, '../src/cli.mjs')).href);
